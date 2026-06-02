@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Cloud - Unidad 5</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        textarea { width: 100%; min-height: 100px; padding: 10px; }
+        button { padding: 10px 20px; margin-top: 10px; cursor: pointer; }
+        #resultado { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 8px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+<h1>Procesador de texto en la nube</h1>
+<p>Escribe un texto y la API de Claude lo procesará.</p>
+<textarea id="texto" placeholder="Escribe aquí tu mensaje..."></textarea>
+<button onclick="enviar()">Procesar</button>
+<div id="resultado"></div>
+
+<script>
+    async function enviar() {
+        const texto = document.getElementById("texto").value;
+        const salida = document.getElementById("resultado");
+        salida.textContent = "Procesando...";
+
+        try {
+            const res = await fetch("/api/procesar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ texto })
+            });
+            const data = await res.json();
+            salida.textContent = data.resultado || data.error;
+        } catch (e) {
+            salida.textContent = "Error de conexión.";
+        }
+    }
+</script>
+</body>
+</html>
